@@ -1,468 +1,21 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Github, 
-  Linkedin, 
-  Twitter, 
-  Mail, 
-  ChevronDown, 
-  ExternalLink, 
-  Code, 
-  Briefcase, 
-  User, 
-  Send,
-  MapPin,
-  GraduationCap,
-  Presentation,
-  Bot,
-  Server,
-  Package,
-  Globe,
-  BookOpen,
-  Coffee,
-  Dumbbell
-} from 'lucide-react';
-
-const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMobileMenuOpen(false);
-    }
-  };
-
-  const navLinks = [
-    { name: 'About', id: 'about' },
-    { name: 'Experience', id: 'experience' },
-    { name: 'Expertise', id: 'projects' },
-    { name: 'Interests', id: 'interests' },
-    { name: 'Contact', id: 'contact' },
-  ];
-
-  return (
-    <nav 
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-slate-900/90 backdrop-blur-md shadow-lg py-4' : 'bg-transparent py-6'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
-        <div 
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="text-2xl font-bold text-white cursor-pointer tracking-tighter"
-        >
-          MB<span className="text-blue-500">.</span>
-        </div>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex space-x-8">
-          {navLinks.map((link) => (
-            <button
-              key={link.name}
-              onClick={() => scrollToSection(link.id)}
-              className="text-slate-300 hover:text-blue-400 transition-colors text-sm uppercase tracking-widest font-medium"
-            >
-              {link.name}
-            </button>
-          ))}
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button 
-          className="md:hidden text-white"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? 'Close' : 'Menu'}
-        </button>
-      </div>
-
-      {/* Mobile Nav Overlay */}
-      {isMobileMenuOpen && (
-        <div className="absolute top-full left-0 w-full bg-slate-900 border-t border-slate-800 p-6 flex flex-col space-y-4 md:hidden shadow-xl">
-          {navLinks.map((link) => (
-            <button
-              key={link.name}
-              onClick={() => scrollToSection(link.id)}
-              className="text-left text-slate-300 hover:text-blue-400 py-2 text-lg font-medium"
-            >
-              {link.name}
-            </button>
-          ))}
-        </div>
-      )}
-    </nav>
-  );
-};
-
-const Hero = () => {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center bg-slate-900 overflow-hidden pt-20">
-      {/* Background Elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-        <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-1/2 w-96 h-96 bg-indigo-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
-      </div>
-
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-        <p className="text-blue-400 font-medium tracking-widest mb-4 uppercase animate-fade-in-up">
-          Sr. Solution Consultant @ Genesys
-        </p>
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight leading-tight animate-fade-in-up animation-delay-100">
-          I'm Matt Brazil.
-        </h1>
-        <p className="text-xl md:text-2xl text-slate-400 mb-6 max-w-2xl mx-auto leading-relaxed animate-fade-in-up animation-delay-200">
-          Bridging the gap between complex technical problems and meaningful business results. 
-          Specializing in Customer Experience, AI, and Enterprise IT Transformation.
-        </p>
-
-        <div className="flex items-center justify-center gap-2 text-slate-500 mb-10 animate-fade-in-up animation-delay-200">
-          <MapPin size={18} />
-          <span>Indianapolis, Indiana</span>
-        </div>
-        
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up animation-delay-300">
-          <button 
-            onClick={() => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })}
-            className="px-8 py-4 bg-blue-400 hover:bg-blue-500 text-white rounded-full font-medium transition-all transform hover:scale-105 shadow-lg shadow-blue-400/25 w-full sm:w-auto"
-          >
-            My Expertise
-          </button>
-          <button 
-            onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
-            className="px-8 py-4 bg-transparent border border-slate-600 hover:border-slate-400 text-slate-300 hover:text-white rounded-full font-medium transition-all w-full sm:w-auto"
-          >
-            Contact Me
-          </button>
-        </div>
-      </div>
-
-      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-slate-500">
-        <ChevronDown size={32} />
-      </div>
-    </section>
-  );
-};
-
-const About = () => {
-  return (
-    <section id="about" className="py-24 bg-slate-900 text-white">
-      <div className="max-w-4xl mx-auto px-6">
-        <div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 flex items-center gap-3">
-            <span className="text-blue-500">01.</span> About Me
-          </h2>
-          <div className="space-y-4 text-slate-400 text-lg leading-relaxed">
-            <p>
-              I am proud to have joined <strong className="text-white">Genesys</strong> as a Senior Solution Consultant, where I bring my experience and passion into the customer experience and AI space. I enjoy collaborating with teams, learning new technologies, and creating solutions that make a meaningful impact.
-            </p>
-            <p>
-              Before joining Genesys, I spent four years at <strong className="text-white">ServiceNow</strong> supporting large enterprises through major IT transformation initiatives. During that time, I partnered closely with customers to solve complex challenges, improve processes, and drive meaningful business results.
-            </p>
-            <p>
-              I earned my Bachelor’s degree in <strong className="text-white">Industrial Engineering from Purdue University</strong>, which strengthened my ability to think in systems, work through technical problems, and look for practical ways to create efficiency.
-            </p>
-            
-            <div className="mt-6 pt-6 border-t border-slate-800">
-              <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500 mb-4">Core Competencies</h3>
-              <ul className="grid grid-cols-2 gap-2 text-sm font-mono text-slate-300">
-                <li className="flex items-center gap-2"><span className="text-blue-500">▹</span> Solution Consulting</li>
-                <li className="flex items-center gap-2"><span className="text-blue-500">▹</span> CX & AI Strategy</li>
-                <li className="flex items-center gap-2"><span className="text-blue-500">▹</span> Product Demonstration</li>
-                <li className="flex items-center gap-2"><span className="text-blue-500">▹</span> IT Transformation</li>
-                <li className="flex items-center gap-2"><span className="text-blue-500">▹</span> Systems Engineering</li>
-                <li className="flex items-center gap-2"><span className="text-blue-500">▹</span> Asset Management</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Experience = () => {
-  const jobs = [
-    {
-      company: "Genesys",
-      role: "Sr. Enterprise Solutions Consultant",
-      period: "Nov 2025 - Present",
-      location: "Indianapolis, IN (Remote)",
-      description: "Driving innovation in the Customer Experience (CX) and AI space. Collaborating with enterprise clients to design and demonstrate cutting-edge solutions that transform customer interactions."
-    },
-    {
-      company: "ServiceNow",
-      role: "Sr. Enterprise Solution Consultant",
-      period: "2021 - 2025 (4 Years)",
-      location: "Indianapolis / Boston",
-      description: "Progressed from Associate to Senior Enterprise Consultant. Supported large enterprises through major IT transformation initiatives. Partnered with customers to streamline workflows, optimize asset management, and improve business processes.",
-      subRoles: [
-        "Sr. Enterprise Solution Consultant (Jan 2024 - Nov 2025)",
-        "Sr. Mid-Market Solution Consultant (Jun 2023 - Jan 2024)",
-        "Mid-Market Solution Consultant (Jun 2022 - Jun 2023)"
-      ]
-    },
-    {
-      company: "Trane Technologies",
-      role: "Technical Sales Intern",
-      period: "May 2020 - Jun 2021",
-      location: "United States",
-      description: "Gained foundational experience in technical sales and engineering solutions."
-    }
-  ];
-
-  return (
-    <section id="experience" className="py-24 bg-slate-800/50">
-      <div className="max-w-4xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-white flex items-center gap-3">
-          <span className="text-blue-500">02.</span> Experience
-        </h2>
-        
-        <div className="space-y-12">
-          {jobs.map((job, index) => (
-            <div key={index} className="relative pl-8 md:pl-0">
-              {/* Timeline Line (Desktop) */}
-              <div className="hidden md:block absolute left-[35%] lg:left-[30%] top-0 bottom-0 w-px bg-slate-700 -z-10 last:bottom-auto last:h-full"></div>
-              
-              <div className="md:flex gap-8 group">
-                {/* Left Column: Width set to allow dates to breathe without wrapping */}
-                <div className="md:w-[35%] lg:w-[30%] mb-2 md:mb-0 md:text-right pt-1 flex-shrink-0 pr-8">
-                  <span className="text-sm font-mono text-slate-400 block mb-1 whitespace-nowrap">{job.period}</span>
-                  <span className="text-xs text-slate-500 block">{job.location}</span>
-                </div>
-                
-                {/* Right Column: Takes remaining space */}
-                <div className="flex-1 relative">
-                  {/* Timeline Dot */}
-                  <div className="hidden md:block absolute -left-[2.35rem] top-2 w-3 h-3 rounded-full bg-blue-500 ring-4 ring-slate-900 group-hover:scale-125 transition-transform"></div>
-                  
-                  <h3 className="text-xl font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">
-                    {job.role}
-                  </h3>
-                  <h4 className="text-blue-500 font-medium mb-4">{job.company}</h4>
-                  <p className="text-slate-400 leading-relaxed mb-4">
-                    {job.description}
-                  </p>
-
-                  {/* Render sub-roles if they exist for context on progression */}
-                  {job.subRoles && (
-                    <div className="mt-4 pt-4 border-t border-slate-700/50">
-                      <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Role Progression</p>
-                      <ul className="space-y-1">
-                        {job.subRoles.map((role, i) => (
-                           <li key={i} className="text-sm text-slate-400 flex items-center gap-2">
-                             <span className="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
-                             {role}
-                           </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Projects = () => {
-  const expertiseAreas = [
-    {
-      title: "AI & Customer Experience",
-      description: "Designing and demonstrating next-gen CX solutions that leverage Artificial Intelligence to personalize customer journeys and optimize support operations.",
-      tags: ["Genesys Cloud", "Experience Orchestration", "CCaaS", "Journey Management", "Agent Copilot"],
-      link: "#",
-      Icon: Bot
-    },
-    {
-      title: "IT Transformation Strategy",
-      description: "Partnering with large enterprises to modernize legacy IT systems, automate complex workflows, and drive digital transformation initiatives at scale.",
-      tags: ["ServiceNow", "ITSM", "ITOM", "IT Discovery", "Agentic AI", "ITAM", "EAM", "CCM", "SecOps"],
-      link: "#",
-      Icon: Server
-    },
-    {
-      title: "Asset Management Optimization",
-      description: "Developing strategies for comprehensive asset lifecycle management, helping organizations reduce costs and improve compliance through better visibility.",
-      tags: ["Hardware Asset Management", "Software Asset Management", "Cloud Cost Management", "FinOps", "Vendor Compliance", "Asset Normalization"],
-      link: "#",
-      Icon: Package
-    }
-  ];
-
-  return (
-    <section id="projects" className="py-24 bg-slate-900 text-white">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-3">
-          <span className="text-blue-500">03.</span> Areas of Expertise
-        </h2>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {expertiseAreas.map((item, index) => {
-            const Icon = item.Icon;
-            return (
-              <div 
-                key={index} 
-                className="bg-slate-800 rounded-xl p-8 hover:-translate-y-2 transition-transform duration-300 border border-slate-700 hover:border-blue-500/50 group"
-              >
-                <div className="flex justify-between items-start mb-6">
-                  <div className="p-3 bg-slate-900 rounded-lg text-blue-500 group-hover:text-white group-hover:bg-blue-600 transition-colors">
-                    <Icon size={24} />
-                  </div>
-                </div>
-                
-                <h3 className="text-xl font-bold mb-3 group-hover:text-blue-400 transition-colors">
-                  {item.title}
-                </h3>
-                
-                <p className="text-slate-400 mb-6 text-sm leading-relaxed">
-                  {item.description}
-                </p>
-                
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {item.tags.map(tag => (
-                    <span key={tag} className="text-xs font-mono text-blue-300 bg-blue-500/10 px-2 py-1 rounded">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const PersonalInterests = () => {
-  const interests = [
-    {
-      icon: Globe,
-      title: "Travel & Exploration",
-      description: "Exploring new cultures and perspectives in cities like Seoul, London, Tokyo, Munich, and Zurich. I believe experiencing the world broadens the mind and fuels creativity."
-    },
-    {
-      icon: BookOpen,
-      title: "Continuous Learning",
-      description: "From teaching myself bass guitar to building personal AI projects and podcasting, I'm constantly expanding my skills and creative horizons."
-    },
-    {
-      icon: Coffee,
-      title: "Community & Mentorship",
-      description: "Passionate about giving back to the tech community and mentoring the next generation of solution consultants."
-    },
-     {
-      icon: Dumbbell,
-      title: "Fitness & Sports",
-      description: "Staying active through regular fitness and sports. I believe physical well-being fuels mental clarity and professional discipline."
-    }
-  ];
-
-  return (
-    <section id="interests" className="py-24 bg-slate-800/50">
-       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-white flex items-center gap-3">
-          <span className="text-blue-500">04.</span> Beyond the Office
-        </h2>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {interests.map((interest, index) => {
-            const Icon = interest.icon;
-            return (
-              <div key={index} className="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover:border-blue-500/30 transition-all hover:-translate-y-1">
-                <div className="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-blue-500 mb-4">
-                  <Icon size={24} />
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">{interest.title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">{interest.description}</p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Contact = () => {
-  return (
-    <section id="contact" className="py-24 bg-slate-900 text-white relative overflow-hidden">
-      <div className="absolute inset-0 bg-blue-600/5 -skew-y-3 transform origin-bottom-right pointer-events-none"></div>
-      
-      <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
-        <h2 className="text-blue-500 font-mono mb-4 text-lg">05. Connect</h2>
-        <h2 className="text-4xl md:text-5xl font-bold mb-8">Get In Touch</h2>
-        <p className="text-xl text-slate-400 mb-12 max-w-2xl mx-auto leading-relaxed">
-          I'm passionate about discussing the intersection of AI, Customer Experience, and Enterprise IT Systems. 
-          Let's connect to explore how modern technology drives meaningful business outcomes.
-        </p>
-        
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <div 
-            className="inline-flex items-center gap-3 px-8 py-4 border border-blue-500 text-blue-400 rounded-lg font-medium text-lg"
-            >
-            <Mail size={20} />
-            mattbrazil2@gmail.com
-            </div>
-            <a 
-            href="https://www.linkedin.com/in/matt-brazil-924855163/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-blue-600 text-white hover:bg-blue-700 rounded-lg font-medium transition-colors text-lg"
-            >
-            <Linkedin size={20} />
-            LinkedIn
-            </a>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Footer = () => {
-  return (
-    <footer className="bg-slate-950 py-8 text-center text-slate-500 text-sm">
-      <p className="font-mono">
-        Designed & Built by Matt Brazil
-      </p>
-      <div className="flex items-center justify-center gap-2 mt-2 text-xs opacity-60">
-        <span>© {new Date().getFullYear()} All rights reserved.</span>
-        <span>•</span>
-        <span>Indianapolis, IN</span>
-      </div>
-    </footer>
-  );
-};
-
-const App = () => {
-  return (
-    <div className="bg-slate-900 min-h-screen text-slate-300 selection:bg-blue-500/30 font-sans">
-      <Navigation />
-      <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <PersonalInterests />
-        <Contact />
-      </main>
-      <Footer />
-      
-      <style>{`
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matt Brazil - Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM (CDNJS for stability) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel (to parse JSX) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
         @keyframes blob {
           0% { transform: translate(0px, 0px) scale(1); }
           33% { transform: translate(30px, -50px) scale(1.1); }
@@ -492,9 +45,617 @@ const App = () => {
         .animation-delay-100 { animation-delay: 0.1s; }
         .animation-delay-200 { animation-delay: 0.2s; }
         .animation-delay-300 { animation-delay: 0.3s; }
-      `}</style>
-    </div>
-  );
-};
+    </style>
+</head>
+<body class="bg-slate-900">
+    <div id="root"></div>
 
-export default App;
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- Custom Icon Components (Inlined to prevent loading errors) ---
+        const IconBase = ({ children, size = 24, className = "" }) => (
+            <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                width={size} 
+                height={size} 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="2" 
+                strokeLinecap="round" 
+                strokeLinejoin="round" 
+                className={className}
+            >
+                {children}
+            </svg>
+        );
+
+        const Github = (props) => (
+            <IconBase {...props}>
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+            </IconBase>
+        );
+
+        const Linkedin = (props) => (
+            <IconBase {...props}>
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+            </IconBase>
+        );
+
+        const Mail = (props) => (
+            <IconBase {...props}>
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </IconBase>
+        );
+
+        const ChevronDown = (props) => (
+            <IconBase {...props}>
+                <path d="m6 9 6 6 6-6" />
+            </IconBase>
+        );
+        
+        const ExternalLink = (props) => (
+            <IconBase {...props}>
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+            </IconBase>
+        );
+
+        const Code = (props) => (
+            <IconBase {...props}>
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+            </IconBase>
+        );
+        
+        const Briefcase = (props) => (
+            <IconBase {...props}>
+                <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+            </IconBase>
+        );
+
+        const User = (props) => (
+            <IconBase {...props}>
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+            </IconBase>
+        );
+
+        const MapPin = (props) => (
+            <IconBase {...props}>
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+            </IconBase>
+        );
+
+        const Presentation = (props) => (
+            <IconBase {...props}>
+                <path d="M2 3h20" />
+                <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
+                <path d="m7 21 5-5 5 5" />
+            </IconBase>
+        );
+
+        const Bot = (props) => (
+            <IconBase {...props}>
+                <path d="M12 8V4H8" />
+                <rect width="16" height="12" x="4" y="8" rx="2" />
+                <path d="M2 14h2" />
+                <path d="M20 14h2" />
+                <path d="M15 13v2" />
+                <path d="M9 13v2" />
+            </IconBase>
+        );
+
+        const Server = (props) => (
+            <IconBase {...props}>
+                <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                <line x1="6" x2="6.01" y1="6" y2="6" />
+                <line x1="6" x2="6.01" y1="18" y2="18" />
+            </IconBase>
+        );
+
+        const Package = (props) => (
+            <IconBase {...props}>
+                <path d="m16.5 9.4 5-2.5" />
+                <path d="m7.5 14.6 5 2.5" />
+                <path d="M21 16.5V7.5L12 3 3 7.5v9l9 4.5 9-4.5Z" />
+                <path d="M12 12v9" />
+                <path d="M12 12 3 7.5" />
+                <path d="M12 12 21 7.5" />
+            </IconBase>
+        );
+
+        const Globe = (props) => (
+            <IconBase {...props}>
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                <path d="M2 12h20" />
+            </IconBase>
+        );
+
+        const BookOpen = (props) => (
+            <IconBase {...props}>
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </IconBase>
+        );
+
+        const Coffee = (props) => (
+            <IconBase {...props}>
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                <line x1="6" x2="6" y1="2" y2="4" />
+                <line x1="10" x2="10" y1="2" y2="4" />
+                <line x1="14" x2="14" y1="2" y2="4" />
+            </IconBase>
+        );
+
+        const Dumbbell = (props) => (
+            <IconBase {...props}>
+                <path d="m6.5 6.5 11 11" />
+                <path d="m21 21-1-1" />
+                <path d="m3 3 1 1" />
+                <path d="m18 22 4-4" />
+                <path d="m2 6 4-4" />
+                <path d="m3 10 7-7" />
+                <path d="m14 21 7-7" />
+            </IconBase>
+        );
+        // -----------------------------------------------------------------
+
+        const Navigation = () => {
+          const [isScrolled, setIsScrolled] = useState(false);
+          const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+          useEffect(() => {
+            const handleScroll = () => {
+              setIsScrolled(window.scrollY > 50);
+            };
+            window.addEventListener('scroll', handleScroll);
+            return () => window.removeEventListener('scroll', handleScroll);
+          }, []);
+
+          const scrollToSection = (id) => {
+            const element = document.getElementById(id);
+            if (element) {
+              element.scrollIntoView({ behavior: 'smooth' });
+              setIsMobileMenuOpen(false);
+            }
+          };
+
+          const navLinks = [
+            { name: 'About', id: 'about' },
+            { name: 'Experience', id: 'experience' },
+            { name: 'Expertise', id: 'projects' },
+            { name: 'Interests', id: 'interests' },
+            { name: 'Contact', id: 'contact' },
+          ];
+
+          return (
+            <nav 
+              className={`fixed w-full z-50 transition-all duration-300 ${
+                isScrolled ? 'bg-slate-900/90 backdrop-blur-md shadow-lg py-4' : 'bg-transparent py-6'
+              }`}
+            >
+              <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
+                <div 
+                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                  className="text-2xl font-bold text-white cursor-pointer tracking-tighter"
+                >
+                  MB<span className="text-blue-500">.</span>
+                </div>
+
+                {/* Desktop Nav */}
+                <div className="hidden md:flex space-x-8">
+                  {navLinks.map((link) => (
+                    <button
+                      key={link.name}
+                      onClick={() => scrollToSection(link.id)}
+                      className="text-slate-300 hover:text-blue-400 transition-colors text-sm uppercase tracking-widest font-medium"
+                    >
+                      {link.name}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Mobile Menu Button */}
+                <button 
+                  className="md:hidden text-white"
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                >
+                  {isMobileMenuOpen ? 'Close' : 'Menu'}
+                </button>
+              </div>
+
+              {/* Mobile Nav Overlay */}
+              {isMobileMenuOpen && (
+                <div className="absolute top-full left-0 w-full bg-slate-900 border-t border-slate-800 p-6 flex flex-col space-y-4 md:hidden shadow-xl">
+                  {navLinks.map((link) => (
+                    <button
+                      key={link.name}
+                      onClick={() => scrollToSection(link.id)}
+                      className="text-left text-slate-300 hover:text-blue-400 py-2 text-lg font-medium"
+                    >
+                      {link.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </nav>
+          );
+        };
+
+        const Hero = () => {
+          return (
+            <section className="relative min-h-screen flex items-center justify-center bg-slate-900 overflow-hidden pt-20">
+              {/* Background Elements */}
+              <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
+                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+                <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+                <div className="absolute -bottom-8 left-1/2 w-96 h-96 bg-indigo-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+              </div>
+
+              <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+                <p className="text-blue-400 font-medium tracking-widest mb-4 uppercase animate-fade-in-up">
+                  Sr. Solution Consultant @ Genesys
+                </p>
+                <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight leading-tight animate-fade-in-up animation-delay-100">
+                  I'm Matt Brazil.
+                </h1>
+                <p className="text-xl md:text-2xl text-slate-400 mb-6 max-w-2xl mx-auto leading-relaxed animate-fade-in-up animation-delay-200">
+                  Bridging the gap between complex technical problems and meaningful business results. 
+                  Specializing in Customer Experience, AI, and Enterprise IT Transformation.
+                </p>
+
+                <div className="flex items-center justify-center gap-2 text-slate-500 mb-10 animate-fade-in-up animation-delay-200">
+                  <MapPin size={18} />
+                  <span>Indianapolis, Indiana</span>
+                </div>
+                
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up animation-delay-300">
+                  <button 
+                    onClick={() => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })}
+                    className="px-8 py-4 bg-blue-400 hover:bg-blue-500 text-white rounded-full font-medium transition-all transform hover:scale-105 shadow-lg shadow-blue-400/25 w-full sm:w-auto"
+                  >
+                    My Expertise
+                  </button>
+                  <button 
+                    onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
+                    className="px-8 py-4 bg-transparent border border-slate-600 hover:border-slate-400 text-slate-300 hover:text-white rounded-full font-medium transition-all w-full sm:w-auto"
+                  >
+                    Contact Me
+                  </button>
+                </div>
+              </div>
+
+              <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-slate-500">
+                <ChevronDown size={32} />
+              </div>
+            </section>
+          );
+        };
+
+        const About = () => {
+          return (
+            <section id="about" className="py-24 bg-slate-900 text-white">
+              <div className="max-w-4xl mx-auto px-6">
+                <div>
+                  <h2 className="text-3xl md:text-4xl font-bold mb-6 flex items-center gap-3">
+                    <span className="text-blue-500">01.</span> About Me
+                  </h2>
+                  <div className="space-y-4 text-slate-400 text-lg leading-relaxed">
+                    <p>
+                      I am proud to have joined <strong className="text-white">Genesys</strong> as a Senior Solution Consultant, where I bring my experience and passion into the customer experience and AI space. I enjoy collaborating with teams, learning new technologies, and creating solutions that make a meaningful impact.
+                    </p>
+                    <p>
+                      Before joining Genesys, I spent four years at <strong className="text-white">ServiceNow</strong> supporting large enterprises through major IT transformation initiatives. During that time, I partnered closely with customers to solve complex challenges, improve processes, and drive meaningful business results.
+                    </p>
+                    <p>
+                      I earned my Bachelor’s degree in <strong className="text-white">Industrial Engineering from Purdue University</strong>, which strengthened my ability to think in systems, work through technical problems, and look for practical ways to create efficiency.
+                    </p>
+                    
+                    <div className="mt-6 pt-6 border-t border-slate-800">
+                      <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500 mb-4">Core Competencies</h3>
+                      <ul className="grid grid-cols-2 gap-2 text-sm font-mono text-slate-300">
+                        <li className="flex items-center gap-2"><span className="text-blue-500">▹</span> Solution Consulting</li>
+                        <li className="flex items-center gap-2"><span className="text-blue-500">▹</span> CX & AI Strategy</li>
+                        <li className="flex items-center gap-2"><span className="text-blue-500">▹</span> Product Demonstration</li>
+                        <li className="flex items-center gap-2"><span className="text-blue-500">▹</span> IT Transformation</li>
+                        <li className="flex items-center gap-2"><span className="text-blue-500">▹</span> Systems Engineering</li>
+                        <li className="flex items-center gap-2"><span className="text-blue-500">▹</span> Asset Management</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        const Experience = () => {
+          const jobs = [
+            {
+              company: "Genesys",
+              role: "Sr. Enterprise Solutions Consultant",
+              period: "Nov 2025 - Present",
+              location: "Indianapolis, IN (Remote)",
+              description: "Driving innovation in the Customer Experience (CX) and AI space. Collaborating with enterprise clients to design and demonstrate cutting-edge solutions that transform customer interactions."
+            },
+            {
+              company: "ServiceNow",
+              role: "Sr. Enterprise Solution Consultant",
+              period: "2021 - 2025 (4 Years)",
+              location: "Indianapolis / Boston",
+              description: "Progressed from Associate to Senior Enterprise Consultant. Supported large enterprises through major IT transformation initiatives. Partnered with customers to streamline workflows, optimize asset management, and improve business processes.",
+              subRoles: [
+                "Sr. Enterprise Solution Consultant (Jan 2024 - Nov 2025)",
+                "Sr. Mid-Market Solution Consultant (Jun 2023 - Jan 2024)",
+                "Mid-Market Solution Consultant (Jun 2022 - Jun 2023)"
+              ]
+            },
+            {
+              company: "Trane Technologies",
+              role: "Technical Sales Intern",
+              period: "May 2020 - Jun 2021",
+              location: "United States",
+              description: "Gained foundational experience in technical sales and engineering solutions."
+            }
+          ];
+
+          return (
+            <section id="experience" className="py-24 bg-slate-800/50">
+              <div className="max-w-4xl mx-auto px-6">
+                <h2 className="text-3xl md:text-4xl font-bold mb-12 text-white flex items-center gap-3">
+                  <span className="text-blue-500">02.</span> Experience
+                </h2>
+                
+                <div className="space-y-12">
+                  {jobs.map((job, index) => (
+                    <div key={index} className="relative pl-8 md:pl-0">
+                      {/* Timeline Line (Desktop) */}
+                      <div className="hidden md:block absolute left-[35%] lg:left-[30%] top-0 bottom-0 w-px bg-slate-700 -z-10 last:bottom-auto last:h-full"></div>
+                      
+                      <div className="md:flex gap-8 group">
+                        {/* Left Column */}
+                        <div className="md:w-[35%] lg:w-[30%] mb-2 md:mb-0 md:text-right pt-1 flex-shrink-0 pr-8">
+                          <span className="text-sm font-mono text-slate-400 block mb-1 whitespace-nowrap">{job.period}</span>
+                          <span className="text-xs text-slate-500 block">{job.location}</span>
+                        </div>
+                        
+                        {/* Right Column */}
+                        <div className="flex-1 relative">
+                          {/* Timeline Dot */}
+                          <div className="hidden md:block absolute -left-[2.35rem] top-2 w-3 h-3 rounded-full bg-blue-500 ring-4 ring-slate-900 group-hover:scale-125 transition-transform"></div>
+                          
+                          <h3 className="text-xl font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">
+                            {job.role}
+                          </h3>
+                          <h4 className="text-blue-500 font-medium mb-4">{job.company}</h4>
+                          <p className="text-slate-400 leading-relaxed mb-4">
+                            {job.description}
+                          </p>
+
+                          {job.subRoles && (
+                            <div className="mt-4 pt-4 border-t border-slate-700/50">
+                              <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">Role Progression</p>
+                              <ul className="space-y-1">
+                                {job.subRoles.map((role, i) => (
+                                   <li key={i} className="text-sm text-slate-400 flex items-center gap-2">
+                                     <span className="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+                                     {role}
+                                   </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        const Projects = () => {
+          const expertiseAreas = [
+            {
+              title: "AI & Customer Experience",
+              description: "Designing and demonstrating next-gen CX solutions that leverage Artificial Intelligence to personalize customer journeys and optimize support operations.",
+              tags: ["Genesys Cloud", "Experience Orchestration", "CCaaS", "Journey Management", "Agent Copilot"],
+              link: "#",
+              Icon: Bot
+            },
+            {
+              title: "IT Transformation Strategy",
+              description: "Partnering with large enterprises to modernize legacy IT systems, automate complex workflows, and drive digital transformation initiatives at scale.",
+              tags: ["ServiceNow", "ITSM", "ITOM", "IT Discovery", "Agentic AI", "ITAM", "EAM", "CCM", "SecOps"],
+              link: "#",
+              Icon: Server
+            },
+            {
+              title: "Asset Management Optimization",
+              description: "Developing strategies for comprehensive asset lifecycle management, helping organizations reduce costs and improve compliance through better visibility.",
+              tags: ["Hardware Asset Management", "Software Asset Management", "Cloud Cost Management", "FinOps", "Vendor Compliance", "Asset Normalization"],
+              link: "#",
+              Icon: Package
+            }
+          ];
+
+          return (
+            <section id="projects" className="py-24 bg-slate-900 text-white">
+              <div className="max-w-6xl mx-auto px-6">
+                <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-3">
+                  <span className="text-blue-500">03.</span> Areas of Expertise
+                </h2>
+
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {expertiseAreas.map((item, index) => {
+                    const Icon = item.Icon;
+                    return (
+                      <div 
+                        key={index} 
+                        className="bg-slate-800 rounded-xl p-8 hover:-translate-y-2 transition-transform duration-300 border border-slate-700 hover:border-blue-500/50 group"
+                      >
+                        <div className="flex justify-between items-start mb-6">
+                          <div className="p-3 bg-slate-900 rounded-lg text-blue-500 group-hover:text-white group-hover:bg-blue-600 transition-colors">
+                            <Icon size={24} />
+                          </div>
+                        </div>
+                        
+                        <h3 className="text-xl font-bold mb-3 group-hover:text-blue-400 transition-colors">
+                          {item.title}
+                        </h3>
+                        
+                        <p className="text-slate-400 mb-6 text-sm leading-relaxed">
+                          {item.description}
+                        </p>
+                        
+                        <div className="flex flex-wrap gap-2 mt-auto">
+                          {item.tags.map(tag => (
+                            <span key={tag} className="text-xs font-mono text-blue-300 bg-blue-500/10 px-2 py-1 rounded">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        const PersonalInterests = () => {
+          const interests = [
+            {
+              icon: Globe,
+              title: "Travel & Exploration",
+              description: "Exploring new cultures and perspectives in cities like Seoul, London, Tokyo, Munich, and Zurich. I believe experiencing the world broadens the mind and fuels creativity."
+            },
+            {
+              icon: BookOpen,
+              title: "Continuous Learning",
+              description: "From teaching myself bass guitar to building personal AI projects and podcasting, I'm constantly expanding my skills and creative horizons."
+            },
+            {
+              icon: Coffee,
+              title: "Community & Mentorship",
+              description: "Passionate about giving back to the tech community and mentoring the next generation of solution consultants."
+            },
+             {
+              icon: Dumbbell,
+              title: "Fitness & Sports",
+              description: "Staying active through regular fitness and sports. I believe physical well-being fuels mental clarity and professional discipline."
+            }
+          ];
+
+          return (
+            <section id="interests" className="py-24 bg-slate-800/50">
+               <div className="max-w-6xl mx-auto px-6">
+                <h2 className="text-3xl md:text-4xl font-bold mb-12 text-white flex items-center gap-3">
+                  <span className="text-blue-500">04.</span> Beyond the Office
+                </h2>
+                
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {interests.map((interest, index) => {
+                    const Icon = interest.icon;
+                    return (
+                      <div key={index} className="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover:border-blue-500/30 transition-all hover:-translate-y-1">
+                        <div className="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-blue-500 mb-4">
+                          <Icon size={24} />
+                        </div>
+                        <h3 className="text-lg font-bold text-white mb-2">{interest.title}</h3>
+                        <p className="text-sm text-slate-400 leading-relaxed">{interest.description}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        const Contact = () => {
+          return (
+            <section id="contact" className="py-24 bg-slate-900 text-white relative overflow-hidden">
+              <div className="absolute inset-0 bg-blue-600/5 -skew-y-3 transform origin-bottom-right pointer-events-none"></div>
+              
+              <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+                <h2 className="text-blue-500 font-mono mb-4 text-lg">05. Connect</h2>
+                <h2 className="text-4xl md:text-5xl font-bold mb-8">Get In Touch</h2>
+                <p className="text-xl text-slate-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+                  I'm passionate about discussing the intersection of AI, Customer Experience, and Enterprise IT Systems. 
+                  Let's connect to explore how modern technology drives meaningful business outcomes.
+                </p>
+                
+                <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <div 
+                    className="inline-flex items-center gap-3 px-8 py-4 border border-blue-500 text-blue-400 rounded-lg font-medium text-lg"
+                    >
+                    <Mail size={20} />
+                    mattbrazil2@gmail.com
+                    </div>
+                    <a 
+                    href="https://www.linkedin.com/in/matt-brazil-924855163/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 px-8 py-4 bg-blue-600 text-white hover:bg-blue-700 rounded-lg font-medium transition-colors text-lg"
+                    >
+                    <Linkedin size={20} />
+                    LinkedIn
+                    </a>
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        const Footer = () => {
+          return (
+            <footer className="bg-slate-950 py-8 text-center text-slate-500 text-sm">
+              <p className="font-mono">
+                Designed & Built by Matt Brazil
+              </p>
+              <div className="flex items-center justify-center gap-2 mt-2 text-xs opacity-60">
+                <span>© {new Date().getFullYear()} All rights reserved.</span>
+                <span>•</span>
+                <span>Indianapolis, IN</span>
+              </div>
+            </footer>
+          );
+        };
+
+        const App = () => {
+          return (
+            <div className="bg-slate-900 min-h-screen text-slate-300 selection:bg-blue-500/30 font-sans">
+              <Navigation />
+              <main>
+                <Hero />
+                <About />
+                <Experience />
+                <Projects />
+                <PersonalInterests />
+                <Contact />
+              </main>
+              <Footer />
+            </div>
+          );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
